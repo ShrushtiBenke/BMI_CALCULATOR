@@ -1,0 +1,80 @@
+console.log("scripted");
+const heightInput = document.querySelector("#height-input");
+const weightInput = document.querySelector("#weight-input");
+const inputSection = document.querySelector(".input-section");
+const calculateBtn = document.querySelector("#button");
+
+const bmiResult = document.querySelector("#bmi-value");
+const bmiStatus = document.querySelector("#bmi-status");
+const resultSection = document.querySelector(".result-section");
+const guideSection = document.querySelector(".guide-section");
+
+const retryContainer = document.querySelector(".retry-container");
+const retryBtn = document.querySelector("#retry-btn");
+
+calculateBtn.addEventListener("click", function (){
+    const height = Number(heightInput.value);
+    const weight = Number(weightInput.value);
+
+    if(height <= 0 || weight <= 0){
+        alert("Please enter vaild height and weight.");
+        return;
+    }
+    inputSection.style.display = "none";
+
+    bmiResult.textContent = "Calculating...";
+    bmiStatus.textContent = "";
+
+    let dots = "";
+    const loadingAnimation = setInterval(() => {
+        if(dots === "..."){
+            dots = "";
+        }
+        dots += ".";
+        bmiResult.textContent = "Calculating" + dots;
+        console.log("running",dots);
+    }, 300);
+
+    setTimeout(() => {
+        clearInterval(loadingAnimation);
+        
+        const heightInMeters = height / 100;
+        const bmi = weight / (heightInMeters ** 2);
+        
+        bmiResult.textContent = bmi.toFixed(2);
+
+        if(bmi < 18.6){
+            bmiStatus.textContent = "Underweight";
+            bmiStatus.style.color = "#e67e22";
+        }
+        else if(bmi < 24.9){
+            bmiStatus.textContent = "Normal weight";
+            bmiStatus.style.color = "#27ae60";
+        }
+        else{
+            bmiStatus.textContent = "Overweight";
+            bmiStatus.style.color = "#e74c3c";
+        }
+
+        guideSection.style.display = "flex";
+        retryContainer.style.display = "flex";
+    }, 1000);
+    resultSection.style.display = "flex";
+});
+
+const position = ((value - minimum) / (maximum - minimum)) * 100;
+
+retryBtn.addEventListener("click", function(){
+    heightInput.value = "";
+    weightInput.value = "";
+
+    bmiResult.textContent = "";
+    bmiStatus.textContent = "";
+
+    retryContainer.style.display = "none";
+    resultSection.style.display = "none";
+    guideSection.style.display = "none";
+    inputSection.style.display = "block";
+
+    heightInput.focus();
+})
