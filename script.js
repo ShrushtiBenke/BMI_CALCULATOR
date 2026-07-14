@@ -1,4 +1,3 @@
-console.log("scripted");
 const heightInput = document.querySelector("#height-input");
 const weightInput = document.querySelector("#weight-input");
 const inputSection = document.querySelector(".input-section");
@@ -11,6 +10,9 @@ const guideSection = document.querySelector(".guide-section");
 
 const retryContainer = document.querySelector(".retry-container");
 const retryBtn = document.querySelector("#retry-btn");
+
+const graphIndicator = document.querySelector(".graph-indicator");
+const grapgValue = document.querySelector("#graph-value");
 
 calculateBtn.addEventListener("click", function (){
     const height = Number(heightInput.value);
@@ -42,6 +44,7 @@ calculateBtn.addEventListener("click", function (){
         const bmi = weight / (heightInMeters ** 2);
         
         bmiResult.textContent = bmi.toFixed(2);
+        grapgValue.textContent = bmi.toFixed(2);
 
         if(bmi < 18.6){
             bmiStatus.textContent = "Underweight";
@@ -56,13 +59,21 @@ calculateBtn.addEventListener("click", function (){
             bmiStatus.style.color = "#e74c3c";
         }
 
+        let position = ((bmi - 10) / 30) * 100;
+
+        if(position > 95){
+            position = 95;
+        }
+        else if(position < 0){
+            position = 0;
+        }
+        graphIndicator.style.left = `${position}%`;
+
         guideSection.style.display = "flex";
         retryContainer.style.display = "flex";
     }, 1000);
     resultSection.style.display = "flex";
 });
-
-const position = ((value - minimum) / (maximum - minimum)) * 100;
 
 retryBtn.addEventListener("click", function(){
     heightInput.value = "";
