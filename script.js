@@ -12,7 +12,8 @@ const retryContainer = document.querySelector(".retry-container");
 const retryBtn = document.querySelector("#retry-btn");
 
 const graphIndicator = document.querySelector(".graph-indicator");
-const grapgValue = document.querySelector("#graph-value");
+const graphValue = document.querySelector("#graph-value");
+const graphContainer = document.querySelector(".graph-container");
 
 calculateBtn.addEventListener("click", function (){
     const height = Number(heightInput.value);
@@ -23,6 +24,7 @@ calculateBtn.addEventListener("click", function (){
         return;
     }
     inputSection.style.display = "none";
+    graphContainer.style.display = "none";
 
     bmiResult.textContent = "Calculating...";
     bmiStatus.textContent = "";
@@ -34,7 +36,6 @@ calculateBtn.addEventListener("click", function (){
         }
         dots += ".";
         bmiResult.textContent = "Calculating" + dots;
-        console.log("running",dots);
     }, 300);
 
     setTimeout(() => {
@@ -44,7 +45,7 @@ calculateBtn.addEventListener("click", function (){
         const bmi = weight / (heightInMeters ** 2);
         
         bmiResult.textContent = bmi.toFixed(2);
-        grapgValue.textContent = bmi.toFixed(2);
+        graphValue.textContent = bmi.toFixed(2);
 
         if(bmi < 18.6){
             bmiStatus.textContent = "Underweight";
@@ -69,6 +70,7 @@ calculateBtn.addEventListener("click", function (){
         }
         graphIndicator.style.left = `${position}%`;
 
+        graphContainer.style.display = "block";
         guideSection.style.display = "flex";
         retryContainer.style.display = "flex";
     }, 1000);
@@ -76,16 +78,22 @@ calculateBtn.addEventListener("click", function (){
 });
 
 retryBtn.addEventListener("click", function(){
+
     heightInput.value = "";
     weightInput.value = "";
 
     bmiResult.textContent = "";
     bmiStatus.textContent = "";
 
+    graphValue.textContent = "";
+    graphIndicator.style.left = "0%";
+
     retryContainer.style.display = "none";
     resultSection.style.display = "none";
     guideSection.style.display = "none";
     inputSection.style.display = "block";
+    graphContainer.style.display = "none";
 
     heightInput.focus();
-})
+
+});
