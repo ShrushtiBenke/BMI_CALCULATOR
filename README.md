@@ -22,11 +22,11 @@ A simple and responsive BMI (Body Mass Index) Calculator built using HTML, CSS, 
 
 ### Home Screen
 
-![Home](screenshots/HOME.png)
+![Home](SCREENSHOTS/HOME.png)
 
 ### Result Screen
 
-![Result](screenshots/RESULT.png)
+![Result](SCREENSHOTS/RESULT.png)
 
 ## Project Structure
 
