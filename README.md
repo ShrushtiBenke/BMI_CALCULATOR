@@ -37,7 +37,8 @@ BMI Calculator/
 ├── style.css
 ├── script.js
 ├── README.md
-└── IMAGES/
+├── IMAGES/
+└── SCREENSHOTS/
 ```
 
 ## How to Run
